@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Tâches{% endblock %}
+
+{% block body %}
+    <h1>Liste des Tâches</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Statut</th>
+                <th>Projet</th>
+                <th>Date d'échéance</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tache in taches %}
+                <tr>
+                    <td>{{ tache.titre }}</td>
+                    <td>{{ tache.statut }}</td>
+                    <td>{{ tache.relation ? tache.relation.nom : '—' }}</td>
+                    <td>{{ tache.date ? tache.date|date('d/m/Y') : '—' }}</td>
+                    <td>
+                        <a href="{{ path('app_tache_show', {'id': tache.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                        <a href="{{ path('app_tache_edit', {'id': tache.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucune tâche trouvée.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_projet_index') }}" class="btn btn-secondary">Retour aux projets</a>
+{% endblock %}

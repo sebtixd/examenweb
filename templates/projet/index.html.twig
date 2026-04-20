@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Planificateur de Tâches{% endblock %}
+
+{% block body %}
+    <h1>Liste des Projets</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Date de création</th>
+                <th>Avancement</th> {# Required for section 1.2 #}
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# We use 'item' because the controller passes an array with 'projet' and 'progress' #}
+            {% for item in projets_data %}
+                <tr>
+                    <td>{{ item.projet.nom }}</td>
+                    <td>{{ item.projet.description }}</td>
+                    
+                    {# Fix: Changed dateCreation to date #}
+                    <td>{{ item.projet.date|date('d/m/Y') }}</td>
+                    
+                    <td>
+                        {# Percentage and HTML Progress Bar #}
+                        <strong>{{ item.progress|number_format(2) }}%</strong>
+                        <progress value="{{ item.progress }}" max="100" style="width: 100%;"></progress>
+                    </td>
+                    
+                    <td>
+                        {# Link 'Ajouter tâche' #}
+                        <a href="{{ path('app_tache_new', {'projetId': item.projet.id}) }}" class="btn btn-sm btn-success">
+                            Ajouter tâche
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun projet trouvé.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_projet_new') }}" class="btn btn-primary">Créer un nouveau projet</a>
+{% endblock %}
